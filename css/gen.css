@@ -1,0 +1,117 @@
+html {
+    scroll-behavior: smooth;
+    top: 0;
+    background: linear-gradient( rgb(163, 139, 0), black);
+}
+
+header ul {
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin-top: -0.1cm;
+    background-color: gold;
+    width: 100%;
+}
+
+header ul li {
+    list-style-type: none;
+    margin: 0.5cm;
+}
+header ul li a {
+    color: black;
+    padding: 15px;
+    border-radius: 16px;
+    text-decoration: none;
+    transition: 1s;
+}
+
+div.BgOne {
+    display: flex;
+    justify-content: center;
+    margin-top: 3cm;
+}
+div.BgOne img {
+    width: 33%;
+}
+
+img.OwnL {
+    width: 50%;
+    /* filter: drop-shadow(50px, 20px, 10px, #ffffff); */
+    filter: drop-shadow(0 0 0.75rem rgb(255, 255, 255));
+}
+div.About {
+    display: flex;
+    text-align: justify;
+}
+div.InAbout {
+    margin-right : 3cm;
+}
+div.InAbout h1 {
+    font-size: 80px;
+}
+
+div.Service {
+    display: flex;
+    text-align: justify;
+}
+div.InService {
+    margin-left : 3cm;
+    color:white;
+}
+div.InService ul {
+    font-weight: bold;
+    font-size: 14px;
+} 
+div.InService ul li {
+    font-size: 20px;
+    list-style-type:none;
+    text-decoration: underline;
+}
+div.InService h1 {
+    font-size: 60px;
+}
+footer button.Pesan {
+    position: fixed;
+    right: 0.5cm;
+    bottom: 0.5cm;
+    background-color: gold;
+    color: black;
+    border-radius: 16px;
+    padding: 15px;
+    text-decoration: none;
+    /* box-shadow: 4px 2px 4px yellow; */
+    transition: 1s;
+}
+
+footer h2 {
+    color: white;
+    text-align: center;
+}
+
+footer div.Saran {
+    color: white;
+    margin-top: 2.5cm;
+    text-align: center;
+    margin-bottom: 0.5cm;
+}
+
+footer button.Saran {
+    padding: 16px;
+    background-color: white;
+    cursor: pointer;
+}
+
+footer div.Media ul {
+    display: flex;
+    justify-content: center;
+    list-style-type: none;
+    text-align: center;
+    /* margin-top: 0.5cm; */
+    gap: 0.5cm;
+    color: white;
+    margin-bottom: 2.5cm;
+}

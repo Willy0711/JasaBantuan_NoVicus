@@ -1,0 +1,73 @@
+html {
+    background: linear-gradient(rgb(167, 142, 0), black);
+}
+body {
+    background-image: url(../pic/Novicus/LogoNovicus.png);
+    /* background-size: cover; */
+    background-position: center;
+    background-repeat: no-repeat;
+
+    min-height: 100vh;
+    margin: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+form {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: Up ease-in-out 1s;
+    border: solid rgb(0, 0, 0);
+    border-radius: 16px;
+    width: 30%;
+    transition: 2s;
+    background: linear-gradient(gold, black);
+}
+form:hover {
+    opacity: 80%;
+    box-shadow: 10px 10px 40px white;
+}
+@keyframes Up {
+    from { 
+        opacity: 0%;
+        scale: 10%;
+    }
+    to { 
+        opacity: 100%;
+        scale: 100%;
+    }
+}
+form input, button {
+    margin: 13px;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    color: black;
+    transition: 2s;
+}
+form button:hover  {
+    background-color: yellow;
+    cursor: pointer;
+}
+
+form h1 {
+    font-size: 2.5em;
+    color: black;
+}
+
+@media (max-width: 600px) {
+    form {
+        width: 100%;
+    }
+}
+
+form p, a {
+    color: white;
+    text-decoration: none;    
+}
+
+

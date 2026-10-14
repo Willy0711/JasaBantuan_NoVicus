@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novicus Orders</title>
+    <link rel="stylesheet" href="css/pesan.css">
+</head>
+<body>
+<header>
+    <a href="gen.html"> <-- Back </a>
+</header>
+<section class="order-container">
+    <h1>Novicus Orders</h1>
+
+    <form id="orderForm">
+
+        <!-- Nama -->
+        <div class="form-group">
+            <label for="nama">Nama Lengkap:</label>
+            <input 
+                type="text" 
+                id="nama" 
+                name="nama"
+                placeholder="Masukkan nama Anda"
+                required
+            >
+        </div>
+
+        <!-- Pilihan komunikasi -->
+        <div class="form-group">
+            <h5>Cara komunikasi yang Anda inginkan?</h5>
+            <div class="communication">
+                <label>
+                    <input 
+                        type="radio" 
+                        name="komunikasi" 
+                        value="email"
+                        id="emailRadio"
+                        required
+                    >
+                    Email
+                </label>
+
+                <label>
+                    <input 
+                        type="radio" 
+                        name="komunikasi" 
+                        value="whatsapp"
+                        id="whatsappRadio"
+                    >
+                    WhatsApp
+                </label>
+            </div>
+        </div>
+
+        <!-- Input Email -->
+        <div class="email-input" id="emailContainer" style="display: none;">
+            <label for="email">Email:</label>
+            <input 
+                type="email" 
+                id="email"
+                name="email"
+                placeholder="contoh@email.com"
+            >
+            <span class="error-message" id="emailError">Email tidak valid</span>
+        </div>
+
+        <!-- Input WhatsApp -->
+        <div class="phone-input" id="phoneContainer" style="display: none;">
+            <label for="phone">Nomor WhatsApp:</label>
+            <div style="display: flex; align-items: center; gap: 5px;">
+                <span style="padding: 8px; background: #eee; border: 1px solid #ccc; border-radius: 4px;">+62</span>
+                <input 
+                    type="tel" 
+                    id="phone"
+                    name="phone"
+                    placeholder="81234567890"
+                    pattern="[0-9]{9,13}"
+                    maxlength="13"
+                >
+            </div>
+            <span class="error-message" id="phoneError">Nomor WhatsApp tidak valid (9-13 digit angka)</span>
+        </div>
+
+        <!-- Jenis layanan -->
+        <div class="form-group">
+            <label for="layanan">Jenis Layanan:</label>
+            <select id="layanan" name="layanan" required>
+                <option value="" selected disabled>-- Pilih Jenis Layanan --</option>
+                <option value="tugas-sekolah" data-harga="Rp 25.000">Tugas Harian Sekolah</option>
+                <option value="tugas-kuliah" data-harga="Rp 50.000">Tugas Harian Kuliah</option>
+                <option value="karya-ilmiah" data-harga="Rp 150.000">Karya Tulis Ilmiah</option>
+            </select>
+        </div>
+
+        <!-- Harga -->
+        <div class="harga-awal" id="hargaContainer" style="display: none;">
+            <h5>Harga Awal | <i>Dapat berubah menyesuaikan kompleksitas dan revisi tugas</i></h5>
+            <p id="hargaText" style="font-weight: bold; color: #2e7d32; font-size: 1.1rem;"></p>
+        </div>
+
+        <!-- Deadline -->
+        <div class="form-group">
+            <label for="deadline"><strong>Deadline:</strong></label>
+            <input 
+                type="datetime-local"
+                id="deadline"
+                name="deadline"
+                required
+            >
+            <small id="deadlineError" class="error-message">
+                Deadline harus minimal 24 jam dari waktu pemesanan.
+            </small>
+        </div>
+
+        <!-- Informasi tugas -->
+        <div class="form-group">
+            <label for="pesan">Informasi terkait penugasan:</label>
+            <textarea
+                name="pesan"
+                id="pesan"
+                cols="30"
+                rows="6"
+                placeholder="Informasi terkait penugasan atau permintaan khusus terkait tugas"
+                required
+            ></textarea>
+        </div>
+
+        <!-- Petunjuk Pengiriman File (Pengganti Form Upload) -->
+        <div class="form-group" style="background: #f8f9fa; padding: 12px; border-left: 4px solid #007bff; border-radius: 4px; margin-top: 15px;">
+            <p style="margin: 0; font-size: 0.9rem; color: #333;">
+                📌 <strong>Catatan File:</strong> Setelah melakukan pemesanan, silakan upload file tugas terkait melalui WhatsApp atau Email (sesuai pilihan media komunikasi Anda).
+            </p>
+        </div>
+
+        <!-- Tombol -->
+        <div class="button-group" style="margin-top: 20px;">
+            <button type="submit" class="Saran">Kirim Pesanan</button>
+            <button type="reset" class="Saran" id="resetBtn" style="background: #ccc;">Reset</button>
+        </div>
+
+    </form>
+</section>
+
+<!-- Pop-up Modal Konfirmasi -->
+<div class="modal-overlay" id="orderModal">
+    <div class="modal-box">
+        <h3>Pesanan Siap Dikirim!</h3>
+        <p id="modalMessage">
+            Setelah melakukan pemesanan, silakan upload file tugas terkait melalui WhatsApp atau Email (sesuai dengan pilihan Anda).
+        </p>
+        <button class="modal-btn" id="confirmRedirectBtn">Lanjutkan Ke <span id="targetPlatform">WhatsApp</span></button>
+    </div>
+</div>
+
+<script> 
+const form = document.getElementById("orderForm");
+
+const emailRadio = document.getElementById("emailRadio");
+const whatsappRadio = document.getElementById("whatsappRadio");
+const emailContainer = document.getElementById("emailContainer");
+const phoneContainer = document.getElementById("phoneContainer");
+const emailInput = document.getElementById("email");
+const phoneInput = document.getElementById("phone");
+
+const layananInput = document.getElementById("layanan");
+const hargaContainer = document.getElementById("hargaContainer");
+const hargaText = document.getElementById("hargaText");
+
+const deadlineInput = document.getElementById("deadline");
+const deadlineError = document.getElementById("deadlineError");
+
+const orderModal = document.getElementById("orderModal");
+const confirmRedirectBtn = document.getElementById("confirmRedirectBtn");
+const targetPlatform = document.getElementById("targetPlatform");
+
+let redirectUrl = "";
+
+// 1. Tampilan Input Berdasarkan Komunikasi
+function handleCommunicationChange() {
+    if (emailRadio.checked) {
+        emailContainer.style.display = "block";
+        phoneContainer.style.display = "none";
+        emailInput.required = true;
+        phoneInput.required = false;
+        phoneInput.value = "";
+    } else if (whatsappRadio.checked) {
+        phoneContainer.style.display = "block";
+        emailContainer.style.display = "none";
+        phoneInput.required = true;
+        emailInput.required = false;
+        emailInput.value = "";
+    }
+}
+
+emailRadio.addEventListener("change", handleCommunicationChange);
+whatsappRadio.addEventListener("change", handleCommunicationChange);
+
+// 2. Harga Otomatis
+layananInput.addEventListener("change", function() {
+    const selectedOption = this.options[this.selectedIndex];
+    const harga = selectedOption.getAttribute("data-harga");
+
+    if (harga) {
+        hargaContainer.style.display = "block";
+        hargaText.textContent = harga;
+    } else {
+        hargaContainer.style.display = "none";
+        hargaText.textContent = "";
+    }
+});
+
+// 3. Submit Form, Tampilkan Pop-up & Reset Form
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    // Validasi Deadline (Minimal 24 jam)
+    const sekarang = new Date();
+    const deadline = new Date(deadlineInput.value);
+    const batasMinimum = new Date(sekarang.getTime() + 24 * 60 * 60 * 1000);
+
+    if (!deadlineInput.value || isNaN(deadline.getTime()) || deadline < batasMinimum) {
+        deadlineError.style.display = "block";
+        deadlineInput.focus();
+        return;
+    }
+    deadlineError.style.display = "none";
+
+    // Validasi WhatsApp jika dipilih
+    if (whatsappRadio.checked) {
+        const phoneVal = phoneInput.value.trim();
+        if (!/^[0-9]{9,13}$/.test(phoneVal)) {
+            document.getElementById("phoneError").style.display = "block";
+            phoneInput.focus();
+            return;
+        }
+        document.getElementById("phoneError").style.display = "none";
+    }
+
+    const komunikasi = document.querySelector('input[name="komunikasi"]:checked');
+    if (!komunikasi) return;
+
+    const nama = document.getElementById("nama").value.trim();
+    const layanan = layananInput.options[layananInput.selectedIndex].text;
+    const pesan = document.getElementById("pesan").value.trim();
+    const harga = hargaText.textContent || "Menyesuaikan";
+    
+    const infoKontak = komunikasi.value === "whatsapp" 
+        ? `WhatsApp: +62 ${phoneInput.value.trim()}` 
+        : `Email: ${emailInput.value.trim()}`;
+
+    const deadlineFormatted = deadline.toLocaleString("id-ID", {
+        dateStyle: "full",
+        timeStyle: "short"
+    });
+
+    const isiPesan = 
+`Halo Novicus, saya ingin melakukan pemesanan.
+
+Nama: ${nama}
+Kontak (${komunikasi.value.toUpperCase()}): ${infoKontak}
+Jenis Layanan: ${layanan}
+Estimasi Harga Awal: ${harga}
+Deadline: ${deadlineFormatted}
+
+Informasi Penugasan:
+${pesan}
+
+Terima kasih.`;
+
+    // Penentuan URL Tujuan
+    if (komunikasi.value === "whatsapp") {
+        const nomorTujuan = "6289509613656";
+        redirectUrl = "https://wa.me/" + nomorTujuan + "?text=" + encodeURIComponent(isiPesan);
+        targetPlatform.textContent = "WhatsApp";
+        confirmRedirectBtn.style.backgroundColor = "#25D366";
+    } else {
+        const emailTujuan = "willywijaya.csdev@gmail.com";
+        const subject = "Pesanan Novicus - " + nama;
+        redirectUrl = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(emailTujuan) + "&su=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(isiPesan);
+        targetPlatform.textContent = "Gmail";
+        confirmRedirectBtn.style.backgroundColor = "#ea4335";
+    }
+
+    // Tampilkan Modal
+    orderModal.style.display = "flex";
+});
+
+// 4. Klik Tombol Konfirmasi pada Pop-up Modal
+confirmRedirectBtn.addEventListener("click", function() {
+    // Sembunyikan Pop-up Modal
+    orderModal.style.display = "none";
+
+    // Buka WhatsApp / Gmail di Tab Baru
+    window.open(redirectUrl, "_blank");
+
+    // Reset Form Otomatis
+    form.reset();
+    resetFormUI();
+});
+
+// Fungsi pembantu untuk mereset tampilan kontainer dinamis
+function resetFormUI() {
+    emailContainer.style.display = "none";
+    phoneContainer.style.display = "none";
+    hargaContainer.style.display = "none";
+    deadlineError.style.display = "none";
+    document.getElementById("emailError").style.display = "none";
+    document.getElementById("phoneError").style.display = "none";
+}
+
+form.addEventListener("reset", resetFormUI);
+</script>
+
+</body>
+</html>

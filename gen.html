@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoVicus</title>
+    <link rel="stylesheet" href="./css/gen.css">
+</head>
+<body>
+    <header>
+        <ul>
+            <li> <a href="#Service">  Service </a> </li>
+            <li><a href="#About"> About NoVicus </a> </li>
+            <li> <a href="#Contact">Contact </a></li>
+        </ul>
+    </header>
+    <div class="BgOne">
+        <img src="./pic/Novicus/LogoNovicus.png" alt="">
+    </div>
+    <section>
+        <br id="About">
+        <div class="About" >
+            <img class="OwnL" src="./pic/Owner/1790755251752.png" alt="">
+            <div class="InAbout" >
+                <h1> About NoVicus </h1>
+                <p> NoVicus adalah penyedia jasa yang bergerak di bidang layanan digital dan akademik, 
+                    memberikan solusi modern untuk membantu menyelesaikan berbagai kebutuhan sehari-hari dengan cepat, 
+                    efisien dan profesional. Kami berfokus memberikan pelayanan terbaik dengan hasil memuaskan. 
+                    NoVicus adalah ruang di mana ketajaman insting bertemu dengan semangat petualangan,
+                     melahirkan ide-ide dalam yang tumbuh dan melesat dari kedalaman hati menuju luasnya semesta, 
+                     mencerminkan kekuatan sunyi yang membentuk perubahan bermakna dan berani, 
+                    lahir dari keteguhan prinsip dan berkembang menjadi pengaruh yang kuat di dunia.</p>
+            </div>
+         </div>
+        </section>
+         <section> 
+            <br id="Service">
+            <div class="Service" >
+                <div class="InService">
+                    <h1> Novicus Service </h1>
+                    <ul>
+                        <li>Tugas Harian Sekolah</li>
+                        <p> Mengerjakan tugas harian sekolah dengan cepat dan tepat, termasuk PR, latihan soal, dan tugas lainnya dari jenjang 
+                            SD, SMP, SMA, dan SMK
+                        </p>
+                        <li>Desain Grafis</li>
+                        <p> Membuat desain grafis yang menarik dan profesional untuk kebutuhan berbagai kegiatan seperti flyer, infografis,
+                            poster, PPT dan lainnya </p>
+                        <li>Karya Tulis Ilmiah</li>
+                        <p> Menulis karya ilmiah dengan standar akademik yang tinggi dan penulisan yang jelas. 
+                            Menerima dari pembuatan makalah, skripsi dan jurnal.
+                        </p>
+                    </ul>
+                </div>
+                <img class="OwnL" src="./pic/Owner/1790755339024.png" alt="">
+         </div>
+        </section>
+    <footer id="Contact">
+        <button class="Pesan" onclick="window.location.href='pesan.html'"> Buat Pesanan </button>
+        <div class="Saran" > 
+        <h1> Saran </h1>
+        <textarea name="" id="isiSaran" cols="50" rows="10"></textarea> 
+        <br>
+        <button type="submit" class="Saran" id="Send" onclick="kirimSaran()"> Send </button>
+        </div>
+        <!-- <img class="OwnL" src="./pic/Owner/1790755251752.png" alt="">
+        <img class="OwnL" src="./pic/Owner/1790755339024.png" alt=""> -->
+        <h2> Atau Hubungi Kami Di </h2>
+        <div class="Media" >
+            <ul>
+                <li>Instagram : @Wil.ly0716  </li>
+                <li>WhatsApp : 089509613656 </li>
+                <li>Email : willywijaya.csdev@gmail.com</li>
+            </ul>
+        </div>
+    </footer>    
+</body>
+<script>
+    
+function kirimSaran() {
+    // Mengambil isi saran dari textarea
+    const saran = document.getElementById("isiSaran").value.trim();
+
+    // Nomor WhatsApp tujuan (format internasional)
+    const nomorWA = "6289509613656";
+
+    // Memeriksa apakah saran kosong
+    if (saran === "") {
+        alert("Silakan tuliskan saran terlebih dahulu!");
+        return;
+    }
+
+    // Membuat pesan WhatsApp
+    const pesan = "SARAN : \n\n" + saran;
+
+    // Mengubah pesan agar aman digunakan di URL
+    const pesanEncoded = encodeURIComponent(pesan);
+
+    // Membuka WhatsApp
+    const url = `https://wa.me/${nomorWA}?text=${pesanEncoded}`;
+    window.open(url, "_blank");
+}
+
+</script>
+</html>
