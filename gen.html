@@ -1,105 +1,386 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NoVicus</title>
+
+    <meta name="theme-color" content="#111111">
+    <meta name="description" content="NoVicus menyediakan layanan digital dan akademik dengan pendekatan modern, praktis, dan profesional.">
+
+    <title>NoVicus | Digital & Academic Solutions</title>
+
     <link rel="stylesheet" href="./css/gen.css">
 </head>
+
 <body>
-    <header>
-        <ul>
-            <li> <a href="#Service">  Service </a> </li>
-            <li><a href="#About"> About NoVicus </a> </li>
-            <li> <a href="#Contact">Contact </a></li>
-        </ul>
-    </header>
-    <div class="BgOne">
-        <img src="./pic/Novicus/LogoNovicus.png" alt="">
-    </div>
-    <section>
-        <br id="About">
-        <div class="About" >
-            <img class="OwnL" src="./pic/Owner/1790755251752.png" alt="">
-            <div class="InAbout" >
-                <h1> About NoVicus </h1>
-                <p> NoVicus adalah penyedia jasa yang bergerak di bidang layanan digital dan akademik, 
-                    memberikan solusi modern untuk membantu menyelesaikan berbagai kebutuhan sehari-hari dengan cepat, 
-                    efisien dan profesional. Kami berfokus memberikan pelayanan terbaik dengan hasil memuaskan. 
-                    NoVicus adalah ruang di mana ketajaman insting bertemu dengan semangat petualangan,
-                     melahirkan ide-ide dalam yang tumbuh dan melesat dari kedalaman hati menuju luasnya semesta, 
-                     mencerminkan kekuatan sunyi yang membentuk perubahan bermakna dan berani, 
-                    lahir dari keteguhan prinsip dan berkembang menjadi pengaruh yang kuat di dunia.</p>
-            </div>
-         </div>
-        </section>
-         <section> 
-            <br id="Service">
-            <div class="Service" >
-                <div class="InService">
-                    <h1> Novicus Service </h1>
-                    <ul>
-                        <li>Tugas Harian Sekolah</li>
-                        <p> Mengerjakan tugas harian sekolah dengan cepat dan tepat, termasuk PR, latihan soal, dan tugas lainnya dari jenjang 
-                            SD, SMP, SMA, dan SMK
-                        </p>
-                        <li>Desain Grafis</li>
-                        <p> Membuat desain grafis yang menarik dan profesional untuk kebutuhan berbagai kegiatan seperti flyer, infografis,
-                            poster, PPT dan lainnya </p>
-                        <li>Karya Tulis Ilmiah</li>
-                        <p> Menulis karya ilmiah dengan standar akademik yang tinggi dan penulisan yang jelas. 
-                            Menerima dari pembuatan makalah, skripsi dan jurnal.
-                        </p>
-                    </ul>
-                </div>
-                <img class="OwnL" src="./pic/Owner/1790755339024.png" alt="">
-         </div>
-        </section>
-    <footer id="Contact">
-        <button class="Pesan" onclick="window.location.href='pesan.html'"> Buat Pesanan </button>
-        <div class="Saran" > 
-        <h1> Saran </h1>
-        <textarea name="" id="isiSaran" cols="50" rows="10"></textarea> 
-        <br>
-        <button type="submit" class="Saran" id="Send" onclick="kirimSaran()"> Send </button>
-        </div>
-        <!-- <img class="OwnL" src="./pic/Owner/1790755251752.png" alt="">
-        <img class="OwnL" src="./pic/Owner/1790755339024.png" alt=""> -->
-        <h2> Atau Hubungi Kami Di </h2>
-        <div class="Media" >
-            <ul>
-                <li>Instagram : @Wil.ly0716  </li>
-                <li>WhatsApp : 089509613656 </li>
-                <li>Email : willywijaya.csdev@gmail.com</li>
+
+    <!-- NAVBAR -->
+    <header class="Header">
+        <nav class="Navbar" aria-label="Navigasi utama">
+            <a class="Brand" href="#Home" aria-label="NoVicus Home">
+                No<span>Vicus</span>
+            </a>
+
+            <ul class="NavLinks">
+                <li><a href="#Home">Home</a></li>
+                <li><a href="#About">About</a></li>
+                <li><a href="#Service">Service</a></li>
+                <li><a href="#Contact">Contact</a></li>
             </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="Hero" id="Home">
+            <div class="HeroContent">
+                <span class="Eyebrow">DIGITAL & ACADEMIC SOLUTIONS</span>
+
+                <img
+                    class="HeroLogo"
+                    src="./pic/Novicus/LogoNovicus.png"
+                    alt="Logo NoVicus"
+                >
+
+                <h1>
+                    Ideas Into <span>Solutions.</span>
+                </h1>
+
+                <p>
+                    Solusi digital dan akademik yang praktis, inovatif,
+                    dan berorientasi pada kualitas untuk membantu
+                    mewujudkan kebutuhan Anda.
+                </p>
+
+                <div class="HeroActions">
+                    <a href="#Service" class="Button ButtonPrimary">
+                        Jelajahi Layanan
+                    </a>
+
+                    <a href="#About" class="Button ButtonSecondary">
+                        Tentang Kami
+                    </a>
+                </div>
+            </div>
+
+            <div class="HeroDecoration" aria-hidden="true"></div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="AboutSection Section" id="About">
+            <div class="AboutLayout">
+
+                 <div class="AboutImage">
+    <div class="OwnerGroup">
+        <!-- <div class="OwnerCard">
+            <img
+                class="OwnerImage"
+                src="./pic/Owner/1790755251752.png"
+                alt="Owner pertama NoVicus"
+                loading="lazy"
+            >
+            <div class="OwnerInfo">
+                <span class="OwnerRole">CO-FOUNDER</span>
+                <h3>Owner 01</h3>
+            </div>
+        </div> -->
+
+        <div class="OwnerCard">
+            <img
+                class="OwnerImage"
+                src="./pic/Owner/17927338138345.png"
+                alt="Owner kedua NoVicus"
+                loading="lazy"
+            >
+            <div class="OwnerInfo">
+                <span class="OwnerRole">CO-FOUNDER</span>
+                <h3>Owner</h3>
+            </div>
         </div>
-    </footer>    
+    </div>
+
+<div class="ImageCaption">
+    <span>No<span>V</span>icus</span>
+    <p>Digital &amp; Academic Solutions</p>
+</div>
+</div>
+
+                <div class="AboutContent">
+                    <span class="SectionLabel">TENTANG KAMI</span>
+
+                    <h2>
+                        About <span>NoVicus.</span>
+                    </h2>
+
+                    <p class="AboutIntro">
+                        NoVicus hadir sebagai penyedia layanan digital
+                        dan akademik yang membantu individu memenuhi
+                        berbagai kebutuhan melalui solusi yang praktis,
+                        modern, dan profesional.
+                    </p>
+
+                    <p>
+                        Kami berkomitmen menghadirkan pelayanan yang
+                        mengutamakan kualitas, efisiensi, dan kepuasan
+                        pelanggan. Dengan pendekatan yang adaptif dan
+                        berorientasi pada solusi, kami berupaya menciptakan
+                        hasil yang bernilai dan relevan dengan kebutuhan
+                        setiap pelanggan.
+                    </p>
+
+                    <div class="AboutValues">
+
+                        <div class="ValueItem">
+                            <span class="ValueNumber">01</span>
+                            <div>
+                                <h3>Profesional</h3>
+                                <p>Mengutamakan kualitas dalam setiap layanan.</p>
+                            </div>
+                        </div>
+
+                        <div class="ValueItem">
+                            <span class="ValueNumber">02</span>
+                            <div>
+                                <h3>Inovatif</h3>
+                                <p>Menghadirkan solusi yang relevan dan adaptif.</p>
+                            </div>
+                        </div>
+
+                        <div class="ValueItem">
+                            <span class="ValueNumber">03</span>
+                            <div>
+                                <h3>Bertanggung Jawab</h3>
+                                <p>Menjunjung komitmen dan tanggung jawab pelayanan.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section class="ServiceSection Section" id="Service">
+            <div class="SectionHeading">
+                <span class="SectionLabel">APA YANG KAMI TAWARKAN</span>
+                <h2>Our <span>Services.</span></h2>
+                <p>
+                    Berbagai layanan untuk mendukung kebutuhan
+                    digital dan akademik Anda.
+                </p>
+            </div>
+
+            <div class="ServiceLayout">
+
+                <article class="ServiceCard">
+                    <span class="ServiceNumber">01</span>
+                    <div class="ServiceIcon" aria-hidden="true">01</div>
+
+                    <h3>Bantuan Akademik</h3>
+
+                    <p>
+                        Dukungan belajar untuk tugas harian, latihan soal,
+                        dan kebutuhan pembelajaran siswa dari jenjang
+                        SD, SMP, SMA, dan SMK.
+                    </p>
+
+                    <a href="listtugasakademik.html" class="ServiceLink">
+                        Pelajari lebih lanjut <span aria-hidden="true">→</span>
+                    </a>
+                </article>
+
+                <article class="ServiceCard">
+                    <span class="ServiceNumber">02</span>
+                    <div class="ServiceIcon" aria-hidden="true">02</div>
+
+                    <h3>Desain Grafis</h3>
+
+                    <p>
+                        Pembuatan desain visual untuk flyer, infografis,
+                        poster, presentasi, dan kebutuhan komunikasi
+                        lainnya dengan tampilan menarik.
+                    </p>
+
+                    <a href="https://drive.google.com/drive/folders/13Wx0wvjpxiGFNipQNg6sVRPdJnpyh-_p?usp=sharing" class="ServiceLink">
+                        Pelajari lebih lanjut <span aria-hidden="true">→</span>
+                    </a>
+                </article>
+
+                <article class="ServiceCard">
+                    <span class="ServiceNumber">03</span>
+                    <div class="ServiceIcon" aria-hidden="true">03</div>
+
+                    <h3>Penulisan Akademik</h3>
+
+                    <p>
+                        Dukungan penyusunan, penyuntingan, dan
+                        pemformatan karya tulis ilmiah dengan struktur
+                        yang jelas serta mengikuti pedoman yang berlaku.
+                    </p>
+
+                    <a href="https://drive.google.com/drive/folders/1LZF4U7gIN0nY9Ax2xhi1OY7GYDbzT6ER?usp=sharing" class="ServiceLink">
+                        Pelajari lebih lanjut <span aria-hidden="true">→</span>
+                    </a>
+                </article>
+
+            </div>
+
+            <div class="ServiceNote">
+                <p>
+                    Setiap layanan disesuaikan dengan kebutuhan dan
+                    ruang lingkup pekerjaan yang disepakati.
+                </p>
+            </div>
+        </section>
+
+        <!-- CONTACT AND FEEDBACK -->
+        <section class="ContactSection Section" id="Contact">
+            <div class="ContactLayout">
+
+                <div class="ContactContent">
+                    <span class="SectionLabel">HUBUNGI KAMI</span>
+
+                    <h2>
+                        Let's Start <span>Something.</span>
+                    </h2>
+
+                    <p>
+                        Punya pertanyaan, kebutuhan layanan, atau saran
+                        untuk NoVicus? Hubungi kami melalui salah satu
+                        kanal komunikasi berikut.
+                    </p>
+
+                    <div class="ContactList">
+
+                        <a
+                            class="ContactItem"
+                            href="https://www.instagram.com/Wil.ly0716/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <span class="ContactIcon" aria-hidden="true">IG</span>
+                            <span>
+                                <small>Instagram</small>
+                                <strong>@Wil.ly0716</strong>
+                            </span>
+                        </a>
+
+                        <a
+                            class="ContactItem"
+                            href="https://wa.me/6289509613656"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <span class="ContactIcon" aria-hidden="true">WA</span>
+                            <span>
+                                <small>WhatsApp</small>
+                                <strong>089509613656</strong>
+                            </span>
+                        </a>
+
+                        <a
+                            class="ContactItem"
+                            href="mailto:willywijaya.csdev@gmail.com"
+                        >
+                            <span class="ContactIcon" aria-hidden="true">@</span>
+                            <span>
+                                <small>Email</small>
+                                <strong>willywijaya.csdev@gmail.com</strong>
+                            </span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div class="FeedbackCard">
+                    <h3>Kirim Saran</h3>
+
+                    <p>
+                        Masukan Anda membantu kami meningkatkan kualitas
+                        layanan NoVicus.
+                    </p>
+
+                    <form id="feedbackForm">
+                        <label for="isiSaran">Saran atau masukan</label>
+
+                        <textarea
+                            id="isiSaran"
+                            name="saran"
+                            rows="6"
+                            maxlength="2000"
+                            placeholder="Tuliskan saran Anda di sini..."
+                            required
+                        ></textarea>
+
+                        <p class="FormHint">
+                            Pesan akan dikirim melalui WhatsApp.
+                        </p>
+
+                        <button type="submit" class="Button ButtonPrimary SendButton">
+                            Kirim Saran <span aria-hidden="true">→</span>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="Footer">
+        <a class="FooterBrand" href="#Home">
+            No<span>Vicus</span>
+        </a>
+
+        <p>Digital & Academic Solutions</p>
+
+        <div class="FooterLine"></div>
+
+        <p class="Copyright">
+            &copy; <span id="currentYear"></span> NoVicus.
+            All rights reserved.
+        </p>
+    </footer>
+
+    <!-- FLOATING ORDER BUTTON -->
+    <a class="FloatingOrder" href="pesan.html">
+        Buat Pesanan <span aria-hidden="true">↗</span>
+    </a>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Tahun copyright otomatis
+        document.getElementById("currentYear").textContent =
+            new Date().getFullYear();
+
+        // Kirim saran melalui WhatsApp
+        const feedbackForm = document.getElementById("feedbackForm");
+
+        feedbackForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const saran = document.getElementById("isiSaran").value.trim();
+
+            const nomorWA = "6289509613656";
+
+            if (!saran) {
+                alert("Silakan tuliskan saran terlebih dahulu.");
+                return;
+            }
+
+            const pesan =
+                "Halo NoVicus, saya ingin memberikan saran:\n\n" + saran;
+
+            const url =
+                "https://wa.me/" + nomorWA +
+                "?text=" + encodeURIComponent(pesan);
+
+            window.open(url, "_blank", "noopener,noreferrer");
+        });
+    </script>
+
 </body>
-<script>
-    
-function kirimSaran() {
-    // Mengambil isi saran dari textarea
-    const saran = document.getElementById("isiSaran").value.trim();
-
-    // Nomor WhatsApp tujuan (format internasional)
-    const nomorWA = "6289509613656";
-
-    // Memeriksa apakah saran kosong
-    if (saran === "") {
-        alert("Silakan tuliskan saran terlebih dahulu!");
-        return;
-    }
-
-    // Membuat pesan WhatsApp
-    const pesan = "SARAN : \n\n" + saran;
-
-    // Mengubah pesan agar aman digunakan di URL
-    const pesanEncoded = encodeURIComponent(pesan);
-
-    // Membuka WhatsApp
-    const url = `https://wa.me/${nomorWA}?text=${pesanEncoded}`;
-    window.open(url, "_blank");
-}
-
-</script>
 </html>

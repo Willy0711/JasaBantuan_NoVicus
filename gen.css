@@ -1,0 +1,1226 @@
+/* ========================================
+   NOVICUS - GLOBAL STYLES
+   Black & Gold | Responsive | Accessible
+======================================== */
+
+:root {
+    --gold: #e8c547;
+    --gold-light: #ffe58a;
+    --black: #0b0b0b;
+    --surface: #141414;
+    --surface-light: #1c1c1c;
+    --white: #f8f8f8;
+    --muted: #b8b8b8;
+    --border: rgba(255, 255, 255, 0.12);
+    --gold-border: rgba(232, 197, 71, 0.35);
+    --container: 1200px;
+}
+
+/* ========================================
+   RESET & GLOBAL
+======================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: clip;
+    background: var(--black);
+    color: var(--white);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+textarea {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+    color: var(--black);
+    background: var(--gold);
+}
+
+:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+
+.Section {
+    width: 100%;
+    padding: 100px 6%;
+}
+
+.SectionLabel {
+    display: inline-block;
+    margin-bottom: 15px;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.Section h2 {
+    font-size: clamp(36px, 4.5vw, 58px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+}
+
+.Section h2 span {
+    color: var(--gold);
+}
+
+/* ========================================
+   NAVBAR
+======================================== */
+
+.Header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background: rgba(11, 11, 11, 0.94);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.Navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    width: min(calc(100% - 48px), var(--container));
+    min-height: 76px;
+    margin: 0 auto;
+}
+
+.Brand,
+.FooterBrand {
+    flex-shrink: 0;
+    color: var(--white);
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.Brand span,
+.FooterBrand span {
+    color: var(--gold);
+}
+
+.NavLinks {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+}
+
+.NavLinks a {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 8px;
+    color: #dedede;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.25s, background 0.25s;
+}
+
+.NavLinks a:hover {
+    color: var(--gold);
+    background: rgba(232, 197, 71, 0.08);
+}
+
+/* ========================================
+   HERO
+======================================== */
+
+.Hero {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 620px;
+    padding: 85px 24px 100px;
+    overflow: hidden;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 50% 20%, rgba(232, 197, 71, 0.13), transparent 58%),
+        linear-gradient(180deg, #111111, #0b0b0b);
+}
+
+.HeroContent {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 800px;
+}
+
+.Eyebrow {
+    display: block;
+    margin-bottom: 24px;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.HeroLogo {
+    width: clamp(130px, 19vw, 220px);
+    max-height: 220px;
+    height: auto;
+    margin: 0 auto 25px;
+    object-fit: contain;
+}
+
+.Hero h1 {
+    margin-bottom: 20px;
+    font-size: clamp(38px, 6vw, 68px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -2px;
+}
+
+.Hero h1 span {
+    color: var(--gold);
+}
+
+.HeroContent > p {
+    max-width: 620px;
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.HeroActions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+}
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.Button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 13px 22px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s;
+}
+
+.Button:hover {
+    transform: translateY(-2px);
+}
+
+.ButtonPrimary {
+    background: var(--gold);
+    color: var(--black);
+}
+
+.ButtonPrimary:hover {
+    background: var(--gold-light);
+}
+
+.ButtonSecondary {
+    border-color: rgba(255, 255, 255, 0.25);
+    background: transparent;
+    color: var(--white);
+}
+
+.ButtonSecondary:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+/* ========================================
+   ABOUT
+======================================== */
+
+.AboutSection {
+    position: relative;
+    overflow: hidden;
+    padding: 110px 7%;
+    background:
+        radial-gradient(circle at 12% 45%, rgba(232, 197, 71, 0.07), transparent 35%),
+        #0b0b0b;
+    color: var(--white);
+}
+
+.AboutSection .AboutLayout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(40px, 6vw, 90px);
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.AboutSection .AboutImage {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 12px;
+    border: 1px solid var(--gold-border);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.OwnerGroup {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    gap: 18px;
+    isolation: isolate;
+}
+
+.OwnerGroup::before {
+    position: absolute;
+    z-index: -1;
+    top: 9%;
+    right: 5%;
+    left: 5%;
+    height: 65%;
+    border: 1px solid rgba(232, 197, 71, 0.55);
+    border-radius: 110px 110px 24px 24px;
+    background: linear-gradient(145deg, rgba(232, 197, 71, 0.09), rgba(255, 255, 255, 0.01));
+    content: "";
+}
+
+.OwnerCard {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 0;
+    background: transparent;
+    transition: transform 0.35s ease;
+}
+
+.OwnerCard:hover {
+    transform: translateY(-6px);
+}
+
+.OwnerImage {
+    display: block;
+    width: 100%;
+    height: clamp(250px, 31vw, 440px);
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 16px 16px 0 0;
+    background: #151515;
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, rgba(0, 0, 0, 0.85) 85%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 70%, rgba(0, 0, 0, 0.85) 85%, transparent 100%);
+}
+
+.OwnerInfo {
+    position: relative;
+    z-index: 2;
+    margin-top: -45px;
+    padding: 17px 18px;
+    border: 1px solid rgba(232, 197, 71, 0.55);
+    border-radius: 15px;
+    background: rgba(15, 15, 15, 0.96);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.OwnerRole {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--gold);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.OwnerInfo h3 {
+    color: #fff;
+    font-size: clamp(0.95rem, 1.4vw, 1.2rem);
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.ImageCaption {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 45px;
+    padding: 0 8px 8px;
+    text-align: center;
+}
+
+.ImageCaption > span {
+    color: var(--white);
+    font-size: clamp(2.5rem, 5vw, 4.2rem);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.1;
+}
+
+.ImageCaption > span > span {
+    color: var(--gold);
+}
+
+.ImageCaption p {
+    margin-top: 13px;
+    color: #c4c4c4;
+    font-size: clamp(0.8rem, 1.4vw, 1rem);
+    letter-spacing: 3px;
+}
+
+.AboutContent {
+    min-width: 0;
+}
+
+.AboutContent .SectionLabel {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 22px;
+    color: var(--gold);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.AboutContent .SectionLabel::after {
+    display: block;
+    width: 42px;
+    height: 2px;
+    background: var(--gold);
+    content: "";
+}
+
+.AboutContent h2 {
+    margin: 0 0 28px;
+    color: #f7f7f7;
+    font-size: clamp(2.2rem, 4vw, 3.6rem);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1.15;
+}
+
+.AboutContent h2 span {
+    color: var(--gold);
+}
+
+.AboutContent > p {
+    margin: 0 0 22px;
+    color: #c4c4c4;
+    font-size: 1rem;
+    line-height: 1.9;
+}
+
+.AboutContent > p.AboutIntro {
+    color: #e3e3e3;
+    font-size: 1.05rem;
+}
+
+.AboutValues {
+    display: grid;
+    gap: 23px;
+    margin-top: 38px;
+    padding-top: 26px;
+    border-top: 1px solid var(--border);
+}
+
+.AboutValues::before {
+    display: block;
+    margin-bottom: 0;
+    color: var(--gold);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    content: "NILAI-NILAI KAMI";
+}
+
+.ValueItem {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    align-items: start;
+    gap: 18px;
+}
+
+.ValueNumber {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid rgba(232, 197, 71, 0.55);
+    border-radius: 50%;
+    color: var(--gold);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.ValueItem h3 {
+    margin: 0 0 7px;
+    color: var(--white);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.ValueItem p {
+    margin: 0;
+    color: #aaa;
+    font-size: 0.92rem;
+    line-height: 1.7;
+}
+
+/* ========================================
+   SERVICES
+======================================== */
+
+.ServiceSection {
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(232, 197, 71, 0.06), transparent 60%),
+        var(--black);
+}
+
+.SectionHeading {
+    max-width: 650px;
+    margin: 0 auto 48px;
+    text-align: center;
+}
+
+.SectionHeading > p {
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.ServiceLayout {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    width: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
+}
+
+.ServiceCard {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    transition: transform 0.25s, border-color 0.25s, background 0.25s;
+}
+
+.ServiceCard:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold-border);
+    background: var(--surface-light);
+}
+
+.ServiceNumber {
+    align-self: flex-end;
+    color: #777;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.ServiceIcon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 52px;
+    height: 52px;
+    margin: 0 0 25px;
+    border: 1px solid var(--gold-border);
+    border-radius: 12px;
+    background: rgba(232, 197, 71, 0.08);
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.ServiceCard h3 {
+    margin-bottom: 14px;
+    color: var(--white);
+    font-size: 21px;
+    line-height: 1.4;
+}
+
+.ServiceCard > p {
+    flex: 1;
+    margin-bottom: 24px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.ServiceLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.ServiceLink span {
+    transition: transform 0.25s;
+}
+
+.ServiceLink:hover span {
+    transform: translateX(5px);
+}
+
+.ServiceNote {
+    max-width: 800px;
+    margin: 30px auto 0;
+    text-align: center;
+}
+
+.ServiceNote p {
+    color: #909090;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* ========================================
+   CONTACT
+======================================== */
+
+.ContactSection {
+    background: #101010;
+}
+
+.ContactLayout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    align-items: start;
+    gap: clamp(35px, 6vw, 80px);
+    width: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
+}
+
+.ContactContent > p {
+    max-width: 510px;
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.ContactList {
+    display: grid;
+    gap: 14px;
+    margin-top: 35px;
+}
+
+.ContactItem {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    transition: border-color 0.25s, background 0.25s;
+}
+
+.ContactItem:hover {
+    border-color: var(--gold-border);
+    background: var(--surface-light);
+}
+
+.ContactIcon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: rgba(232, 197, 71, 0.1);
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.ContactItem > span:last-child {
+    display: grid;
+    min-width: 0;
+}
+
+.ContactItem small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.ContactItem strong {
+    overflow-wrap: anywhere;
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.FeedbackCard {
+    min-width: 0;
+    padding: clamp(22px, 4vw, 35px);
+    border: 1px solid var(--gold-border);
+    border-radius: 18px;
+    background: var(--surface);
+}
+
+.FeedbackCard h3 {
+    margin-bottom: 8px;
+    color: var(--white);
+    font-size: 25px;
+}
+
+.FeedbackCard > p {
+    margin-bottom: 25px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.FeedbackCard label {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.FeedbackCard textarea {
+    display: block;
+    width: 100%;
+    min-height: 150px;
+    padding: 15px;
+    resize: vertical;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    background: #0c0c0c;
+    color: var(--white);
+    font-size: 14px;
+    line-height: 1.8;
+    transition: border-color 0.25s;
+}
+
+.FeedbackCard textarea::placeholder {
+    color: #777;
+}
+
+.FeedbackCard textarea:focus {
+    border-color: var(--gold);
+}
+
+.FormHint {
+    margin: 10px 0 20px;
+    color: #999;
+    font-size: 12px;
+}
+
+.SendButton {
+    width: 100%;
+    border: none;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.Footer {
+    padding: 45px 24px 30px;
+    text-align: center;
+    background: #080808;
+}
+
+.FooterBrand {
+    display: inline-block;
+    margin-bottom: 8px;
+}
+
+.Footer > p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.FooterLine {
+    width: min(100%, 1200px);
+    height: 1px;
+    margin: 28px auto 22px;
+    background: var(--border);
+}
+
+.Footer .Copyright {
+    color: #858585;
+    font-size: 12px;
+}
+
+/* ========================================
+   FLOATING ORDER BUTTON
+======================================== */
+
+.FloatingOrder {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 900;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 13px 20px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 12px;
+    background: var(--gold);
+    color: var(--black);
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
+    transition: background 0.25s, transform 0.25s;
+}
+
+.FloatingOrder:hover {
+    transform: translateY(-3px);
+    background: var(--gold-light);
+}
+
+/* ========================================
+   TABLET (900px and below)
+======================================== */
+
+@media (max-width: 900px) {
+    .Section {
+        padding: 75px 5%;
+    }
+
+    .Navbar {
+        width: calc(100% - 36px);
+    }
+
+    .NavLinks {
+        gap: 0;
+    }
+
+    .NavLinks a {
+        padding: 9px 11px;
+        font-size: 13px;
+    }
+
+    .AboutSection {
+        padding: 85px 5%;
+    }
+
+    .AboutSection .AboutLayout {
+        gap: 35px;
+    }
+
+    .OwnerGroup {
+        gap: 12px;
+    }
+
+    .OwnerImage {
+        height: 300px;
+    }
+
+    .OwnerInfo {
+        padding: 14px 12px;
+    }
+
+    .ImageCaption {
+        margin-top: 38px;
+    }
+
+    .AboutContent > p {
+        font-size: 0.94rem;
+    }
+
+    .AboutContent > p.AboutIntro {
+        font-size: 1rem;
+    }
+
+    .AboutContent h2,
+    .Section h2 {
+        letter-spacing: -1px;
+    }
+
+    .ServiceLayout {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ServiceCard:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .ContactLayout {
+        gap: 30px;
+    }
+}
+
+/* ========================================
+   SMARTPHONE (600px and below)
+======================================== */
+
+@media (max-width: 600px) {
+    html {
+        scroll-padding-top: 115px;
+    }
+
+    .Section {
+        padding: 60px 20px;
+    }
+
+    .Section h2 {
+        font-size: clamp(34px, 9vw, 44px);
+        letter-spacing: -1px;
+    }
+
+    /* Navbar */
+    .Navbar {
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        min-height: auto;
+        padding: 12px 10px;
+    }
+
+    .Brand {
+        font-size: 23px;
+    }
+
+    .NavLinks {
+        justify-content: center;
+        width: 100%;
+        gap: 2px;
+    }
+
+    .NavLinks a {
+        padding: 7px 10px;
+        font-size: 12px;
+    }
+
+    /* Hero */
+    .Hero {
+        min-height: 520px;
+        padding: 65px 22px 75px;
+    }
+
+    .Eyebrow {
+        font-size: 10px;
+        letter-spacing: 2.5px;
+    }
+
+    .HeroLogo {
+        width: clamp(120px, 40vw, 170px);
+        margin-bottom: 24px;
+    }
+
+    .Hero h1 {
+        font-size: clamp(36px, 10vw, 48px);
+        letter-spacing: -1px;
+    }
+
+    .HeroContent > p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .HeroActions {
+        flex-direction: column;
+        width: 100%;
+        max-width: 300px;
+        margin: 28px auto 0;
+    }
+
+    .HeroActions .Button {
+        width: 100%;
+    }
+
+    /* About */
+    .AboutSection {
+        padding: 70px 22px;
+    }
+
+    .AboutSection .AboutLayout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 45px;
+    }
+
+    .AboutSection .AboutImage {
+        max-width: 520px;
+    }
+
+    .OwnerGroup {
+        gap: 14px;
+    }
+
+    .OwnerImage {
+        height: clamp(230px, 65vw, 360px);
+    }
+
+    .OwnerInfo {
+        margin-top: -35px;
+        padding: 14px 12px;
+    }
+
+    .OwnerRole {
+        font-size: 0.65rem;
+        letter-spacing: 1.2px;
+    }
+
+    .OwnerInfo h3 {
+        font-size: 1rem;
+    }
+
+    .ImageCaption {
+        margin-top: 35px;
+    }
+
+    .ImageCaption p {
+        font-size: 0.78rem;
+        letter-spacing: 2px;
+    }
+
+    .AboutContent h2 {
+        margin-bottom: 20px;
+        font-size: clamp(2.1rem, 8vw, 3rem);
+    }
+
+    .AboutContent > p,
+    .AboutContent > p.AboutIntro {
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .AboutValues {
+        gap: 22px;
+        margin-top: 30px;
+    }
+
+    /* Services */
+    .SectionHeading {
+        margin-bottom: 32px;
+    }
+
+    .SectionHeading > p {
+        font-size: 14px;
+    }
+
+    .ServiceLayout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .ServiceCard,
+    .ServiceCard:last-child {
+        grid-column: auto;
+        padding: 24px;
+    }
+
+    .ServiceCard h3 {
+        font-size: 20px;
+    }
+
+    .ServiceCard > p {
+        font-size: 14px;
+    }
+
+    /* Contact */
+    .ContactLayout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 35px;
+    }
+
+    .ContactContent > p {
+        font-size: 14px;
+    }
+
+    .ContactItem {
+        gap: 12px;
+        padding: 13px;
+    }
+
+    .ContactItem strong {
+        font-size: 13px;
+    }
+
+    .FeedbackCard {
+        padding: 22px 18px;
+    }
+
+    .FeedbackCard h3 {
+        font-size: 23px;
+    }
+
+    .FeedbackCard textarea {
+        min-height: 140px;
+        font-size: 14px;
+    }
+
+    /* Footer */
+    .Footer {
+        padding: 38px 20px 28px;
+    }
+
+    /* Floating order button */
+    .FloatingOrder {
+        right: 14px;
+        bottom: 14px;
+        min-height: 44px;
+        padding: 11px 15px;
+        border-radius: 10px;
+        font-size: 12px;
+    }
+}
+
+/* ========================================
+   SMALL SMARTPHONE (360px and below)
+======================================== */
+
+@media (max-width: 360px) {
+    .NavLinks a {
+        padding: 7px 8px;
+        font-size: 11px;
+    }
+
+    .Section {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .Hero {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .Hero h1 {
+        font-size: 34px;
+    }
+
+    .AboutSection {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .OwnerGroup {
+        gap: 9px;
+    }
+
+    .OwnerImage {
+        height: 215px;
+    }
+
+    .OwnerInfo {
+        padding: 12px 9px;
+        border-radius: 11px;
+    }
+
+    .OwnerRole {
+        font-size: 0.57rem;
+        letter-spacing: 0.8px;
+    }
+
+    .OwnerInfo h3 {
+        font-size: 0.85rem;
+    }
+
+    .ImageCaption p {
+        font-size: 0.72rem;
+        letter-spacing: 1.5px;
+    }
+
+    .ValueItem {
+        grid-template-columns: 42px minmax(0, 1fr);
+        gap: 13px;
+    }
+
+    .ValueNumber {
+        width: 40px;
+        height: 40px;
+    }
+
+    .ServiceCard {
+        padding: 20px;
+    }
+
+    .ContactItem strong {
+        font-size: 12px;
+    }
+}
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+
+    .OwnerCard:hover,
+    .ServiceCard:hover,
+    .Button:hover,
+    .FloatingOrder:hover {
+        transform: none;
+    }
+}
