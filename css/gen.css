@@ -313,31 +313,14 @@ a {
 
 .OwnerGroup {
     position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
+    display: block;
     width: 100%;
     isolation: isolate;
-}
-
-.OwnerGroup::before {
-    position: absolute;
-    z-index: -1;
-    top: 8%;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 82%;
-    height: 75%;
-    border: 1px solid rgba(232, 197, 71, 0.55);
-    border-radius: 140px 140px 24px 24px;
-    background: linear-gradient(145deg, rgba(232, 197, 71, 0.09), rgba(255, 255, 255, 0.01));
-    content: "";
 }
 
 .OwnerCard {
     position: relative;
     width: 100%;
-    max-width: 380px;
     min-width: 0;
     overflow: hidden;
     border-radius: 0;
@@ -356,16 +339,15 @@ a {
     aspect-ratio: 1 / 1;
     object-fit: cover;
     object-position: center top;
-    border-radius: 16px 16px 0 0;
-    background: #151515;
-    -webkit-mask-image: linear-gradient(to bottom, #000 70%, rgba(0, 0, 0, 0.85) 85%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 70%, rgba(0, 0, 0, 0.85) 85%, transparent 100%);
+    border-radius: 14px 14px 0 0;
+    background: transparent;
 }
 
 .OwnerInfo {
     position: relative;
     z-index: 2;
-    margin: -45px 12px 0;
+    width: 100%;
+    margin: -18px 0 0;
     text-align: center;
     padding: 17px 18px;
     border: 1px solid rgba(232, 197, 71, 0.55);
@@ -394,8 +376,8 @@ a {
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-top: 45px;
-    padding: 0 8px 8px;
+    margin-top: 38px;
+    padding: 0 8px 18px;
     text-align: center;
 }
 
@@ -869,16 +851,12 @@ a {
         gap: 35px;
     }
 
-    .OwnerCard {
-        max-width: 320px;
-    }
-
     .OwnerInfo {
         padding: 14px 12px;
     }
 
     .ImageCaption {
-        margin-top: 38px;
+        margin-top: 32px;
     }
 
     .AboutContent > p {
@@ -1001,12 +979,8 @@ a {
         max-width: 520px;
     }
 
-    .OwnerCard {
-        max-width: 340px;
-    }
-
     .OwnerInfo {
-        margin: -35px 10px 0;
+        margin: -16px 0 0;
         padding: 14px 12px;
     }
 
@@ -1020,7 +994,7 @@ a {
     }
 
     .ImageCaption {
-        margin-top: 35px;
+        margin-top: 28px;
     }
 
     .ImageCaption p {
@@ -1150,7 +1124,7 @@ a {
     }
 
     .OwnerInfo {
-        margin: -30px 6px 0;
+        margin: -14px 0 0;
         padding: 12px 9px;
         border-radius: 11px;
     }
