@@ -313,31 +313,28 @@ a {
 
 .OwnerGroup {
     position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    gap: 18px;
     isolation: isolate;
 }
 
 .OwnerGroup::before {
     position: absolute;
     z-index: -1;
-    top: 8%;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 82%;
-    height: 75%;
+    top: 9%;
+    right: 5%;
+    left: 5%;
+    height: 65%;
     border: 1px solid rgba(232, 197, 71, 0.55);
-    border-radius: 140px 140px 24px 24px;
+    border-radius: 110px 110px 24px 24px;
     background: linear-gradient(145deg, rgba(232, 197, 71, 0.09), rgba(255, 255, 255, 0.01));
     content: "";
 }
 
 .OwnerCard {
     position: relative;
-    width: 100%;
-    max-width: 380px;
     min-width: 0;
     overflow: hidden;
     border-radius: 0;
@@ -352,7 +349,7 @@ a {
 .OwnerImage {
     display: block;
     width: 100%;
-    height: auto;
+    height: clamp(250px, 31vw, 440px);
     aspect-ratio: 4 / 5;
     object-fit: cover;
     object-position: center top;
@@ -365,9 +362,8 @@ a {
 .OwnerInfo {
     position: relative;
     z-index: 2;
-    margin: -45px 12px 0;
+    margin-top: -45px;
     padding: 17px 18px;
-    text-align: center;
     border: 1px solid rgba(232, 197, 71, 0.55);
     border-radius: 15px;
     background: rgba(15, 15, 15, 0.96);
@@ -869,8 +865,12 @@ a {
         gap: 35px;
     }
 
-    .OwnerCard {
-        max-width: 320px;
+    .OwnerGroup {
+        gap: 12px;
+    }
+
+    .OwnerImage {
+        height: 300px;
     }
 
     .OwnerInfo {
@@ -1001,12 +1001,16 @@ a {
         max-width: 520px;
     }
 
-    .OwnerCard {
-        max-width: 340px;
+    .OwnerGroup {
+        gap: 14px;
+    }
+
+    .OwnerImage {
+        height: clamp(230px, 65vw, 360px);
     }
 
     .OwnerInfo {
-        margin: -35px 10px 0;
+        margin-top: -35px;
         padding: 14px 12px;
     }
 
@@ -1149,8 +1153,15 @@ a {
         padding-left: 16px;
     }
 
+    .OwnerGroup {
+        gap: 9px;
+    }
+
+    .OwnerImage {
+        height: 215px;
+    }
+
     .OwnerInfo {
-        margin: -30px 6px 0;
         padding: 12px 9px;
         border-radius: 11px;
     }
